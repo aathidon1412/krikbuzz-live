@@ -1,5 +1,19 @@
 # Architecture — Krikbuzz Live
 
+```mermaid
+flowchart LR
+    Client["Client / PWA<br/>(React 18 + Vite + vite-plugin-pwa<br/>Offline snapshot + since=seq replay)"]
+    Server["Express + ws Server<br/>(Single Render Web Service<br/>REST API, WS hub, 3s simulator)"]
+    PG[("Neon PostgreSQL<br/>(users, matches, balls,<br/>predictions, chat_messages)")]
+    Redis[("Upstash Redis<br/>(chat rate limit 5/10s +<br/>G1 pub/sub fan-out sync)")]
+    Gemini["Gemini API<br/>(async commentary, grounded<br/>Ask the match, 422 moderation)"]
+
+    Client <-->|"HTTPS REST + WSS /ws"| Server
+    Server <-->|"SQL + FOR UPDATE lock"| PG
+    Server <-->|"INCR/TTL + Pub/Sub"| Redis
+    Server <-->|"JSON-grounded prompts"| Gemini
+```
+
 ## Database Schema Highlights
 - `users`: `id`, `email UNIQUE`, `password_hash`, `name`, `role CHECK ('fan','admin')`
 - `matches`: `id PRIMARY KEY`, `title`, `team_a`, `team_b`, `status`, `cycle_num`, `current_innings`, `current_over`, `target_runs`
