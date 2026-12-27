@@ -1,0 +1,19 @@
+{
+  "name": "krikbuzz-live",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix client install && npm --prefix client run build && npm --prefix server install && npm --prefix server run build",
+    "start": "npm --prefix server start",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit.test.ts",
+    "test:contract": "vitest run tests/contract.test.ts",
+    "test:ws": "node tests/ws-load-test.mjs"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.8",
+    "ws": "^8.18.0"
+  }
+}
