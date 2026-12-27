@@ -30,9 +30,11 @@ npm run dev:client
 ```
 
 ## Seeded Test Logins
-Configured via `.env` (defaults shown):
-- **Admin:** `ADMIN_SEED_EMAIL` / `ADMIN_SEED_PASSWORD` (can trigger `POST /api/matches/:id/simulate` via the header **Simulate Ball** button)
-- **Fan:** `FAN_SEED_EMAIL` / `FAN_SEED_PASSWORD` (cannot simulate balls — receives `403`)
+Seeded automatically on startup by `server/src/db/seed.ts` using `ADMIN_SEED_EMAIL`, `ADMIN_SEED_PASSWORD`, `FAN_SEED_EMAIL`, and `FAN_SEED_PASSWORD` from `.env`:
+- **Admin:** `admin@krikbuzz.live` / `Admin@123` (can trigger `POST /api/matches/:id/simulate` via the header **Simulate Ball** button)
+- **Fan:** `fan@krikbuzz.live` / `Fan@123` (cannot simulate balls — receives `403`)
+
+*(Local `.env.example` provides placeholder values that you can override for your own environment.)*
 
 ## Feature Matrix
 
